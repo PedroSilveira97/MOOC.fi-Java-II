@@ -21,4 +21,24 @@ public class Item {
         return weight;
     }
 
+	@Override
+	public boolean equals(Object compared) {
+		if (compared == null)
+			return false;
+		if (!(compared instanceof Item))
+			return false;
+		Item otherItem = (Item) compared;
+		if (otherItem.name == null || this.name == null)
+			return false;
+		if (otherItem.name.equals(this.name))
+			return true;
+		return false;
+	}
+
+	public int hashCode() {
+		if (this.name == null)
+			return 0;
+		return this.name.hashCode();
+	}
+
 }
