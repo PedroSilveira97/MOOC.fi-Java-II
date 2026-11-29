@@ -1,0 +1,44 @@
+
+import java.util.Scanner;
+
+public class LiquidContainers2 {
+
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+
+
+		Container first = new Container();
+		Container second = new Container();
+		String[] array;
+        while (true) {
+            System.out.print("> ");
+
+			System.out.println("First: " + first.toString());
+			System.out.println("Second: " + second.toString());
+            String input = scan.nextLine();
+            if (input.equals("quit")) {
+                break;
+            } else {
+				array = input.split(" ");
+				String command = array[0];
+				Integer amount = Integer.valueOf(array[1]);
+
+				if (command.equals("add"))
+					first.add(amount);
+				else if (command.equals("move")) {
+					if (first.contains() >= amount) {
+						first.remove(amount);
+						second.add(amount);
+					} else {
+						second.add(first.contains());
+						first.remove(amount);
+					}
+				} else if (command.equals("remove")) {
+					second.remove(amount);
+				}
+			}
+
+        }
+    }
+
+}
