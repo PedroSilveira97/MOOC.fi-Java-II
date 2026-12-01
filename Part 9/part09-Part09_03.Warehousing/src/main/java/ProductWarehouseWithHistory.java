@@ -1,39 +1,36 @@
-import main.java.ChangeHistory;
+public class ProductWarehouseWithHistory extends ProductWarehouse {
 
-public class ProductWarehouseWithHistory extends ChangeHistory {
+	private ChangeHistory changeHistory;
 
-	private String productName;
-	private Double capacity;
-	private Double initialBalance;
-
-	public ProductWarehouseWithHistory (String productName, Double capacity, Double initialBalance) {
-		this.productName = productName;
-		this.capacity = capacity;
-		this.initialBalance = initialBalance;
+	public ProductWarehouseWithHistory(String productName, double capacity, double initialBalance) {
+		super(productName, capacity);
+		changeHistory = new ChangeHistory();
+		addToWarehouse(initialBalance);
 	}
 
 	public String history() {
-		Super name = this.productName;
-		Super capacity = this.capacity;
-		Super balance = this.initialBalance;
-		return Super.toString();
+		return this.changeHistory.toString();
 	}
 
-	public void addToWarehouse(Double amount) {
-		Super list;
-		list.addToWarehouse(amount);
-		list.history();
+	@Override
+	public void addToWarehouse(double amount) {
+		super.addToWarehouse(amount);
+		this.changeHistory.add(super.getBalance());
 	}
 
-	public void takeFromWarehouse(Double amount) {
-		Super list;
-		list.takeFromWarehouse(amount);
-		list.history();
+	@Override
+	public double takeFromWarehouse(double amount) {
+		double taken = super.takeFromWarehouse(amount);
+		this.changeHistory.add(super.getBalance());
+		return taken;
 	}
 
 	public void printAnalysis() {
-		Super list;
-		System.out.print(list.history());
+		System.out.print("Product: " + this.getName());
+		System.out.print("History: " + this.history());
+		System.out.print("Largest amount of product: " + this.changeHistory.maxValue());
+		System.out.print("Smallest amount of product: " + this.changeHistory.minValue());
+		System.out.print("Average: " + this.changeHistory.average());
 	}
 
 }
