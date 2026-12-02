@@ -19,7 +19,14 @@ public class Divisible {
     }
 
     public static ArrayList<Integer> divisible(ArrayList<Integer> numbers) {
-        return new ArrayList<>();
+		int index = 0;
+		ArrayList<Integer> list = new ArrayList<>();
+		while (index < numbers.size()) {
+			if (numbers.get(index) % 2 == 0 || numbers.get(index) % 3 == 0 || numbers.get(index) % 5 == 0)
+				list.add(numbers.get(index));
+			index++;
+		}
+        return list;
     }
 
 }
